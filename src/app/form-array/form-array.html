@@ -1,0 +1,15 @@
+<form [formGroup]="reactiveForm" (ngSubmit)="submit()">
+  <div formArrayName="items">
+    @for(item of itemControls(); track i; let i = $index){
+    <div [formGroupName]="i">
+      <input type="text" formControlName="name" placeholder="Name" />
+      <input type="number" formControlName="quantity" placeholder="Quantity" />
+      <input type="number" formControlName="price" placeholder="Price" />
+      <button type="button" (click)="removeItem(i)">Remove</button>
+    </div>
+    }
+    <button type="button" (click)="addItem()">Add Item</button>
+    <button type="submit">Submit</button>
+  </div>
+  <pre>{{ reactiveForm.value | json }}</pre>
+</form>
